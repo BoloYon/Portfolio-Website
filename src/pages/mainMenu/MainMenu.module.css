@@ -1,0 +1,133 @@
+/* PAGE BACKGROUND */
+
+.main-menu {
+    width: 100%;
+    min-height: 100dvh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* TITLE */
+
+.title {
+    position: relative;
+    width: min(900px, 90%);
+    margin: 0 auto 140px;
+    padding-top: 80px;
+}
+
+.title img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.splash {
+    position: absolute;
+    left: 94%;
+    bottom: 30px;
+
+    color: #ffff00;
+    font-size: clamp(12px, 2vw, 22px);
+    font-weight: normal;
+    width: max-content;
+    max-width: calc(100vw - 88% - 32px);
+    white-space: normal;
+    text-align: center;
+    text-shadow: 2px 2px #3f3f00;
+    
+    animation: splash-pulse 0.38s ease-in-out infinite;
+    transform: translate(-50%, 50%) rotate(-15deg);
+}
+
+@keyframes splash-pulse {
+    0%, 100% {
+        transform: translate(-50%, 50%) rotate(-20deg) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, 50%) rotate(-20deg) scale(1.03);
+    }
+}
+
+/* MAIN MENU */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    width: min(500px, 90%);
+    margin: 0 auto;
+}
+
+/* SETTINGS + CONTACT ROW */
+
+.bottom-row {
+    position: relative;
+    display: flex;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 16px;
+}
+
+.bottom-row > a:not(.icon-button) {
+    flex: 1;
+    min-width: 0;
+}
+
+/* SHARED ICON BUTTON STYLES */
+
+.icon-button {
+    position: absolute;
+    top: 0;
+
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+
+    background: none;
+    border: 6px solid transparent;
+    border-image-source: url("@/assets/minecraft-buttons/button.png");
+    border-image-slice: 3 fill;
+    border-image-repeat: stretch;
+    image-rendering: pixelated;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+    border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
+}
+
+.icon-button img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* ICON BUTTON POSITIONS */
+
+.resume-button {
+    right: calc(100% + 12px);
+}
+
+.theme-toggle {
+    left: calc(100% + 12px);
+}
