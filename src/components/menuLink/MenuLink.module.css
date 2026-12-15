@@ -1,24 +1,26 @@
-.menu-link{
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    padding: 8px 16px;
+.menu-link {
+	display: grid;
+	place-items: center;
+	min-height: var(--button-height);
+	width: 100%;
+	max-width: 100%;
+	padding: 0 0.35em;
 
-    border: 6px solid transparent;
-    border-image-source: url("@/assets/minecraft-buttons/button.png");
-    border-image-slice: 3 fill;
-    border-image-repeat: stretch;
-    image-rendering: pixelated;
-    text-shadow: 2px 2px #333;
+	border: var(--button-border) solid transparent;
+	border-image-source: url("@/assets/minecraft-buttons/button.png");
+	border-image-slice: 3 fill;
+	border-image-repeat: repeat stretch;
+	image-rendering: pixelated;
+	text-shadow: 2px 2px #333;
 
-
-    color: white;
-    font-size: 20px;
-    text-align: center;
-    text-decoration: none;
+	color: white;
+	font-size: clamp(16px, 2.5vmin, 38px);
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
 }
 
 .menu-link:hover,
 .menu-link:focus-visible {
-  border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
+	border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
 }

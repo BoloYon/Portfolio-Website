@@ -56,7 +56,15 @@ export default function MainMenu(){
 
         </nav>
 
-        
+        <footer className={style.footer}>
+            <p>Built with React + TypeScript · v1.0</p>
+            
+            <p>
+                Not an official Minecraft website.
+                <br />
+                Not approved by or associated with Mojang or Microsoft.
+            </p>
+        </footer>
         
     </main>);
 }

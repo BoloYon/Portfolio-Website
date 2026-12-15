@@ -1,133 +1,182 @@
 /* PAGE BACKGROUND */
 
 .main-menu {
-    width: 100%;
-    min-height: 100dvh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+	width: 100%;
+	min-height: 100dvh;
+	--button-height: clamp(48px, 8.6vmin, 132px);
+	--menu-gap: clamp(8px, 1.35vmin, 22px);
+
+	/* The bevel uses three of the button texture's twenty pixel rows. */
+	--button-border: calc(var(--button-height) * 0.15);
+	display: grid;
+	grid-template-rows: minmax(34dvh, max-content) auto;
+	align-content: start;
+	align-items: start;
+	padding: 5dvh 0 3dvh;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+    position: relative;
+	padding-bottom: 100px;
 }
 
 /* TITLE */
 
 .title {
-    position: relative;
-    width: min(900px, 90%);
-    margin: 0 auto 140px;
-    padding-top: 80px;
+	position: relative;
+	width: min(82%, 118vmin, 1800px);
+	margin: 0 auto;
 }
 
 .title img {
-    display: block;
-    width: 100%;
-    height: auto;
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 .splash {
-    position: absolute;
-    left: 94%;
-    bottom: 30px;
+	position: absolute;
+	left: 94%;
+	bottom: 16%;
 
-    color: #ffff00;
-    font-size: clamp(12px, 2vw, 22px);
-    font-weight: normal;
-    width: max-content;
-    max-width: calc(100vw - 88% - 32px);
-    white-space: normal;
-    text-align: center;
-    text-shadow: 2px 2px #3f3f00;
-    
-    animation: splash-pulse 0.38s ease-in-out infinite;
-    transform: translate(-50%, 50%) rotate(-15deg);
+	color: #ffff00;
+	font-size: clamp(12px, 2.5vmin, 38px);
+	font-weight: normal;
+	width: max-content;
+	max-width: min(22em, calc(100vw - 88% - 24px));
+	white-space: normal;
+	text-align: center;
+	text-shadow: 2px 2px #3f3f00;
+
+	animation: splash-pulse 0.38s ease-in-out infinite;
+	transform: translate(-50%, 50%) rotate(-15deg);
 }
 
 @keyframes splash-pulse {
-    0%, 100% {
-        transform: translate(-50%, 50%) rotate(-20deg) scale(1);
-    }
+	0%, 100% {
+		transform: translate(-50%, 50%) rotate(-20deg) scale(1);
+	}
 
-    50% {
-        transform: translate(-50%, 50%) rotate(-20deg) scale(1.03);
-    }
+	50% {
+		transform: translate(-50%, 50%) rotate(-20deg) scale(1.03);
+	}
 }
 
 /* MAIN MENU */
 
 .menu {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--menu-gap);
 
-    width: min(500px, 90%);
-    margin: 0 auto;
+	width: min(64vmin, 980px, calc(100% - 2 * (var(--button-height) + var(--menu-gap) + 8px)));
+	margin: 0 auto;
 }
 
 /* SETTINGS + CONTACT ROW */
 
 .bottom-row {
-    position: relative;
-    display: flex;
-    gap: 12px;
+	position: relative;
+	display: flex;
+	gap: var(--menu-gap);
 
-    width: 100%;
-    margin-top: 16px;
+	width: 100%;
+	margin-top: var(--menu-gap);
 }
 
 .bottom-row > a:not(.icon-button) {
-    flex: 1;
-    min-width: 0;
+	flex: 1;
+	min-width: 0;
 }
 
 /* SHARED ICON BUTTON STYLES */
 
 .icon-button {
-    position: absolute;
-    top: 0;
+	position: absolute;
+	top: 0;
 
-    width: auto;
-    height: 100%;
-    aspect-ratio: 1;
-    padding: 0;
-    cursor: pointer;
+	width: auto;
+	height: 100%;
+	aspect-ratio: 1;
+	padding: 0;
+	cursor: pointer;
 
-    display: grid;
-    place-items: center;
-    line-height: 1;
-    color: inherit;
-    text-decoration: none;
+	display: grid;
+	place-items: center;
+	line-height: 1;
+	color: inherit;
+	text-decoration: none;
 
-    background: none;
-    border: 6px solid transparent;
-    border-image-source: url("@/assets/minecraft-buttons/button.png");
-    border-image-slice: 3 fill;
-    border-image-repeat: stretch;
-    image-rendering: pixelated;
+	background: none;
+	border: var(--button-border) solid transparent;
+	border-image-source: url("@/assets/minecraft-buttons/button.png");
+	border-image-slice: 3 fill;
+	border-image-repeat: repeat stretch;
+	image-rendering: pixelated;
 }
 
 .icon-button:hover,
 .icon-button:focus-visible {
-    border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
+	border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
 }
 
 .icon-button img {
-    display: block;
-    width: 48px;
-    height: 48px;
-    max-width: 100%;
-    max-height: 100%;
-    min-width: 0;
-    min-height: 0;
-    object-fit: contain;
-    image-rendering: pixelated;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	max-height: 100%;
+	min-width: 0;
+	min-height: 0;
+	object-fit: contain;
+	image-rendering: pixelated;
 }
 
 /* ICON BUTTON POSITIONS */
 
 .resume-button {
-    right: calc(100% + 12px);
+	right: calc(100% + var(--menu-gap));
 }
 
 .theme-toggle {
-    left: calc(100% + 12px);
+	left: calc(100% + var(--menu-gap));
+}
+
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 16px 20px;
+
+    color: white;
+    font-size: clamp(16px, 2vmin, 28px);
+	text-shadow: 2px 2px #333;
+    margin-top: auto;
+    position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+}
+
+.footer p {
+	margin: 0;
+}
+
+.footer p:last-child {
+	text-align: right;
+}
+
+@media (max-width: 600px) {
+	.footer {
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		text-align: center;
+	}
+
+	.footer p:last-child {
+		text-align: center;
+	}
 }
