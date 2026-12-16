@@ -23,7 +23,7 @@ export default function MainMenu(){
         style={{backgroundImage:`url(${isNight ? nightBackground : background})`}}>
         <h1 className={style.title}>
             <img src={title} alt="Mattias Gonzales: Software Engineer"/>
-            <span className={style.splash}>{splash}</span>
+            <span className={style.splash} aria-hidden="true">{splash}</span>
         </h1>
 
         <nav className={style.menu} aria-label="Main Menu">
@@ -48,7 +48,7 @@ export default function MainMenu(){
                     onClick={() => setIsNight(!isNight)}
                     className={`${style["icon-button"]} ${style["theme-toggle"]}`}
                     aria-label={isNight ? "Switch to day mode" : "Switch to night mode"}
-                    aria-pressed={isNight}>
+                >
                         <img src={isNight ? sun : moon} alt=""/>
                 </button>
             </div>

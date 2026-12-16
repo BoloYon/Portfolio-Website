@@ -17,10 +17,12 @@
 	font-size: clamp(16px, 2.5vmin, 38px);
 	line-height: 1.4;
 	text-align: center;
+	overflow-wrap: anywhere;
 	text-decoration: none;
 }
 
 .menu-link:hover,
 .menu-link:focus-visible {
 	border-image-source: url("@/assets/minecraft-buttons/button_highlighted.png");
+	text-shadow: var(--outlined-text-shadow);
 }

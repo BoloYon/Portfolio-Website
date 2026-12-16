@@ -5,19 +5,22 @@
 	min-height: 100dvh;
 	--button-height: clamp(48px, 8.6vmin, 132px);
 	--menu-gap: clamp(8px, 1.35vmin, 22px);
+	--outlined-text-shadow:
+		-1px -1px #333, 0 -1px #333, 1px -1px #333,
+		-1px 0 #333, 1px 0 #333,
+		-1px 1px #333, 0 1px #333, 1px 1px #333,
+		2px 2px #333;
 
 	/* The bevel uses three of the button texture's twenty pixel rows. */
 	--button-border: calc(var(--button-height) * 0.15);
 	display: grid;
-	grid-template-rows: minmax(34dvh, max-content) auto;
-	align-content: start;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(34dvh, max-content) 1fr auto;
 	align-items: start;
-	padding: 5dvh 0 3dvh;
+	padding-top: 5dvh;
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-    position: relative;
-	padding-bottom: 100px;
 }
 
 /* TITLE */
@@ -35,30 +38,34 @@
 }
 
 .splash {
-	position: absolute;
+	position: relative;
+	display: block;
 	left: 94%;
-	bottom: 16%;
 
 	color: #ffff00;
 	font-size: clamp(12px, 2.5vmin, 38px);
 	font-weight: normal;
 	width: max-content;
-	max-width: min(22em, calc(100vw - 88% - 24px));
+	max-width: min(22em, calc(100vw - 88% - max(24px, 2em)));
+	/* Center a single line on the title; let wrapped lines extend the grid row. */
+	margin-top: calc(-0.5lh - 2.02%);
+	margin-bottom: min(4em, 8vw);
 	white-space: normal;
+	overflow-wrap: anywhere;
 	text-align: center;
 	text-shadow: 2px 2px #3f3f00;
 
 	animation: splash-pulse 0.38s ease-in-out infinite;
-	transform: translate(-50%, 50%) rotate(-15deg);
+	transform: translateX(-50%) rotate(-15deg);
 }
 
 @keyframes splash-pulse {
 	0%, 100% {
-		transform: translate(-50%, 50%) rotate(-20deg) scale(1);
+		transform: translateX(-50%) rotate(-20deg) scale(1);
 	}
 
 	50% {
-		transform: translate(-50%, 50%) rotate(-20deg) scale(1.03);
+		transform: translateX(-50%) rotate(-20deg) scale(1.03);
 	}
 }
 
@@ -96,8 +103,8 @@
 	position: absolute;
 	top: 0;
 
-	width: auto;
-	height: 100%;
+	width: var(--button-height);
+	height: var(--button-height);
 	aspect-ratio: 1;
 	padding: 0;
 	cursor: pointer;
@@ -143,32 +150,42 @@
 	left: calc(100% + var(--menu-gap));
 }
 
-.footer{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    padding: 16px 20px;
-
-    color: white;
-    font-size: clamp(16px, 2vmin, 28px);
-	text-shadow: 2px 2px #333;
-    margin-top: auto;
-    position: absolute;
-	bottom: 0;
-	left: 0;
-	width: 100%;
+.footer {
+	display: flex;
+	margin-top: var(--menu-gap);
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 24px;
+	padding: 16px 20px;
+	color: white;
+	font-size: clamp(16px, 2vmin, 28px);
+	text-shadow: var(--outlined-text-shadow);
 }
 
 .footer p {
 	margin: 0;
+	overflow-wrap: anywhere;
 }
 
 .footer p:last-child {
 	text-align: right;
 }
 
+@media (max-width: 1100px) {
+	.splash {
+		left: 80%;
+		max-width: min(22em, 44%);
+	}
+}
+
 @media (max-width: 600px) {
+	.splash {
+		left: 62%;
+		max-width: 62%;
+		margin-top: 0;
+		margin-bottom: 16vw;
+	}
+
 	.footer {
 		flex-direction: column;
 		align-items: center;
@@ -178,5 +195,27 @@
 
 	.footer p:last-child {
 		text-align: center;
+	}
+}
+
+@media (max-width: 400px) {
+	.bottom-row {
+		display: grid;
+		grid-template-columns: var(--button-height) 1fr var(--button-height);
+		width: calc(100% + 2 * (var(--button-height) + var(--menu-gap)));
+	}
+
+	.bottom-row > a:not(.icon-button) {
+		grid-column: span 2;
+	}
+
+	.icon-button {
+		position: static;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.splash {
+		animation: none;
 	}
 }
